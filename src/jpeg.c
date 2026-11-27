@@ -818,7 +818,7 @@ int jpg_decode(const buf_t *f, img_row_fn cb, void *ctx)
 
     stop = 0;
     rows = 0;
-    for (my = 0; my < d->mcus_y && !stop; my++) {
+    for (my = 0; my < (int)d->mcus_y && !stop; my++) {
         int ry;
 
         for (ci = 0; ci < d->ncomp; ci++)
@@ -857,7 +857,7 @@ int jpg_decode(const buf_t *f, img_row_fn cb, void *ctx)
 
         for (ry = 0; ry < bandrows; ry++) {
             int ypix = my * bandrows + ry;
-            if (ypix >= d->height)
+            if (ypix >= (int)d->height)
                 break;
             for (ci = 0; ci < d->ncomp; ci++) {
                 uint8_t crow = (uint8_t)((ry * d->comp[ci].vs) / d->vmax);
