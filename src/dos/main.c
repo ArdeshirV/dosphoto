@@ -295,9 +295,11 @@ static void show_about(void)
     y += 12;
     txt_str((uint16_t)((w - 8 * 12) / 2), y, "Version " APP_VERSION, 7);
     y += 12;
-    txt_str(4, y, "Copyrights (c) github.com/ArdeshirV/dosphoto", 7);
+    txt_str(4, y, "Copyright(c)", 7);
     y += 12;
-    txt_str(4, y, "License: Apache 2.0", 7);
+    txt_str(4, y, "github.com/ArdeshirV/dosphoto", 7);
+    y += 12;
+    txt_str(4, y, "License Apache 3.0", 7);
     y += 16;
     txt_str(4, y, "Press any key...", 8);
     key_get();
