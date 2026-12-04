@@ -241,11 +241,14 @@ static int draw_current(void)
     if (load_file(g_files[g_cur].name, &f) != IMG_OK) {
         vid_clear(1);
         txt_str(4, 16, "cannot load file", 12);
+        footer("<-/->  m=Mode  F1=About  ESC=quit", 8);
         return IMG_ERR_NOMEM;
     }
     rc = img_read_info(&f, &info);
     if (rc != IMG_OK) {
-        footer(img_errstr(rc), 12);
+        vid_clear(1);
+        txt_str(4, 16, img_errstr(rc), 12);
+        footer("<-/->  m=Mode  F1=About  ESC=quit", 8);
         mem_free(&f);
         return rc;
     }
@@ -278,9 +281,10 @@ static int draw_current(void)
     rc = img_decode(&f, &info, row_cb, &r);
     mem_free(&f);
 
-    if (rc != IMG_OK)
-        footer(img_errstr(rc), 12);
-    else
+    if (rc != IMG_OK) {
+        txt_str(4, 16, img_errstr(rc), 12);
+        footer("<-/->  m=Mode  F1=About  ESC=quit", 8);
+    } else
         footer("<-/->  m=Mode  F1=About  ESC=quit", 8);
     return rc;
 }
