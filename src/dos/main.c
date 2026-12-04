@@ -17,6 +17,7 @@
 #include "../render.h"
 
 #define MAXFILES 96
+#define APP_VERSION "1.0"
 
 typedef struct {
     char     name[13];
@@ -279,8 +280,27 @@ static int draw_current(void)
     if (rc != IMG_OK)
         footer(img_errstr(rc), 12);
     else
-        footer("n/p next/prev  m mode  r redraw  ESC quit", 8);
+        footer("n/p next/prev  m mode  F1 about  r redraw  ESC quit", 8);
     return rc;
+}
+
+static void show_about(void)
+{
+    uint16_t w = vid_width();
+    uint16_t h = vid_height();
+    uint16_t y = (uint16_t)(h / 2 - 24);
+
+    vid_clear(0);
+    txt_str((uint16_t)((w - 8 * 6) / 2), y, "dphoto", 15);
+    y += 12;
+    txt_str((uint16_t)((w - 8 * 12) / 2), y, "Version " APP_VERSION, 7);
+    y += 12;
+    txt_str(4, y, "Copyrights (c) github.com/ArdeshirV/dosphoto", 7);
+    y += 12;
+    txt_str(4, y, "License: Apache 2.0", 7);
+    y += 16;
+    txt_str(4, y, "Press any key...", 8);
+    key_get();
 }
 
 static void view_loop(void)
@@ -302,6 +322,10 @@ static void view_loop(void)
             g_wantmode = (vid_mode() == UIMODE_13H) ? UIMODE_VESA : UIMODE_13H;
             vid_done();
             vid_init(g_wantmode);
+            vid_setpal(g_pal);
+            vid_clear(0);
+        } else if (k == 0x13B) {   /* F1 */
+            show_about();
             vid_setpal(g_pal);
         } else if (k == 'r' || k == 'R') {
             ;
@@ -548,7 +572,7 @@ static int do_render_dph(const char *out, const char *in)
         /* same chrome as the interactive viewer, so the capture covers the
          * BIOS font path as well */
         title_bar(in, img_fmtname(info.format));
-        footer("n/p next  m mode  Esc quit", 8);
+        footer("n/p next  m mode  F1 about  Esc quit", 8);
     }
     if (rc != IMG_OK) {
         printf("dphoto: decode: %s\n", img_errstr(rc));
