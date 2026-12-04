@@ -253,9 +253,9 @@ static int draw_current(void)
         return rc;
     }
 
-    n = u16str(info.width, line);
+    n = u16str(vid_width(), line);
     line[n++] = 'x';
-    n += u16str(info.height, line + n);
+    n += u16str(vid_height(), line + n);
     line[n++] = ' ';
     line[n++] = ' ';
     {
