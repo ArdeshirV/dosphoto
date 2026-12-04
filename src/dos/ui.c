@@ -80,15 +80,15 @@ int vid_init(int want)
     if (want == UIMODE_VESA) {
         memset(mi, 0, sizeof mi);
         segread(&sr);
-        sr.es = (uint16_t)((uintptr_t)mi >> 4);
+        sr.es = sr.ds;
         r.w.ax = 0x4F00;
-        r.x.di = (uint16_t)((uintptr_t)mi & 0xF);
+        r.x.di = (uint16_t)(uintptr_t)mi;
         int86x(0x10, &r, &r, &sr);
         if (r.w.ax == 0x004F) {
-            sr.es = (uint16_t)((uintptr_t)mi >> 4);
+            sr.es = sr.ds;
             r.w.ax = 0x4F01;
             r.w.cx = 0x0101;
-            r.x.di = (uint16_t)((uintptr_t)mi & 0xF);
+            r.x.di = (uint16_t)(uintptr_t)mi;
             int86x(0x10, &r, &r, &sr);
             if (r.w.ax == 0x004F) {
                 uint16_t seg = (uint16_t)(mi[0x0A] | (mi[0x0B] << 8));
@@ -101,7 +101,7 @@ int vid_init(int want)
                 if (gran != wsize)
                     gran = wsize;
                 if (seg && gran && xsiz == 640 && ysiz == 480 &&
-                    mi[0x19] == 8 && (mi[0x19] & 0x01)) {
+                    mi[0x19] == 8) {
                     r.w.ax = 0x4F02;
                     r.w.bx = 0x0101;
                     int86(0x10, &r, &r);
