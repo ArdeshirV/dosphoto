@@ -1,5 +1,7 @@
 # dphoto — a DOS image viewer
 
+![dphoto running in DOSBox](img/run-in-dosbox.png)
+
 A real-mode DOS image viewer written in C for 16-bit x86 (8086 and up). It
 decodes BMP, PNG and baseline JPEG images, scales them to the screen, and shows
 them with a fixed 216-colour palette and ordered dithering. It can also write
