@@ -239,7 +239,8 @@ static int draw_current(void)
 
     title_bar(g_files[g_cur].name, 0);
     if (load_file(g_files[g_cur].name, &f) != IMG_OK) {
-        footer("cannot load file", 12);
+        vid_clear(1);
+        txt_str(4, 16, "cannot load file", 12);
         return IMG_ERR_NOMEM;
     }
     rc = img_read_info(&f, &info);
