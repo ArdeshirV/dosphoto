@@ -91,7 +91,7 @@ int vid_init(int want)
             r.x.di = (uint16_t)(uintptr_t)mi;
             int86x(0x10, &r, &r, &sr);
             if (r.w.ax == 0x004F) {
-                uint16_t seg = (uint16_t)(mi[0x0A] | (mi[0x0B] << 8));
+                uint16_t seg = (uint16_t)(mi[0x08] | (mi[0x09] << 8));
                 uint16_t gran = (uint16_t)(mi[0x04] | (mi[0x05] << 8));
                 uint16_t wsize = (uint16_t)(mi[0x06] | (mi[0x07] << 8));
                 uint16_t xsiz = (uint16_t)(mi[0x12] | (mi[0x13] << 8));
@@ -119,6 +119,8 @@ int vid_init(int want)
                 }
             }
         }
+        if (!good)
+            return -1;
     }
 
     if (!good) {

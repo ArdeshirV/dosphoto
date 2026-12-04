@@ -326,9 +326,11 @@ static void view_loop(void)
                 g_cur = (g_cur + dir + g_nfiles) % g_nfiles;
             }
         } else if (k == 'm' || k == 'M') {
-            g_wantmode = (vid_mode() == UIMODE_13H) ? UIMODE_VESA : UIMODE_13H;
+            int next = (vid_mode() == UIMODE_13H) ? UIMODE_VESA : UIMODE_13H;
             vid_done();
-            vid_init(g_wantmode);
+            if (vid_init(next) == 0) {
+                g_wantmode = next;
+            }
             vid_setpal(g_pal);
             vid_clear(0);
         } else if (k == 0x13B) {   /* F1 */
