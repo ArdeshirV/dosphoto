@@ -313,10 +313,15 @@ static int inf_dynamic(inf_t *s)
     return inf_codes(s, &g_lencode, &g_distcode);
 }
 
+static int g_fixed_built = 0;
+
 static void inf_fixed_tables(void)
 {
     uint8_t lengths[288];
     int i;
+
+    if (g_fixed_built)
+        return;
 
     for (i = 0; i < 144; i++) lengths[i] = 8;
     for (; i < 256; i++) lengths[i] = 9;
@@ -325,6 +330,8 @@ static void inf_fixed_tables(void)
     huff_build(&g_lencode, lengths, 288);
     for (i = 0; i < 30; i++) lengths[i] = 5;
     huff_build(&g_distcode, lengths, 30);
+
+    g_fixed_built = 1;
 }
 
 int inflate_run(int (*rd)(void *ctx, uint8_t *dst, uint32_t n), void *rctx,

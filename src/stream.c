@@ -1,5 +1,6 @@
 /* stream.c - buffered byte stream over a 32-bit spanned file image. */
 #include "img.h"
+#include <string.h>
 
 void bs_init(bstream_t *s, buf_t *b, uint32_t off, uint32_t len)
 {
@@ -46,11 +47,7 @@ uint32_t bs_read(bstream_t *s, void *dst, uint32_t n)
         k = (uint32_t)(s->cnt - s->idx);
         if (k > n - got)
             k = n - got;
-        {
-            uint32_t i;
-            for (i = 0; i < k; i++)
-                d[got + i] = s->buf[s->idx + i];
-        }
+        memcpy(d + got, s->buf + s->idx, k);
         s->idx = (uint16_t)(s->idx + k);
         got += k;
     }

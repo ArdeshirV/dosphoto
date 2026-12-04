@@ -116,11 +116,7 @@ static int bmp_parse(bmp_t *b, const buf_t *f, img_info_t *info)
     if (b->bpp == 16 || b->bpp == 32) {
         if (b->compression == 3) {
             uint8_t m[12];
-            uint32_t moff;
-            if (hsize >= 52)
-                moff = 14 + 40;
-            else
-                moff = 14 + 40;
+            uint32_t moff = 14 + 40;
             if (moff + 12 > f->len)
                 return IMG_ERR_TRUNC;
             fget_n(f, moff, m, 12);
