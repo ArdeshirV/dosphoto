@@ -280,7 +280,7 @@ static int draw_current(void)
     if (rc != IMG_OK)
         footer(img_errstr(rc), 12);
     else
-        footer("n/p next/prev  m mode  F1 about  r redraw  ESC quit", 8);
+        footer("<-/->  m=Mode  F1=About  ESC=quit", 8);
     return rc;
 }
 
@@ -572,7 +572,7 @@ static int do_render_dph(const char *out, const char *in)
         /* same chrome as the interactive viewer, so the capture covers the
          * BIOS font path as well */
         title_bar(in, img_fmtname(info.format));
-        footer("n/p next  m mode  F1 about  Esc quit", 8);
+        footer("<-/->  m=Mode  F1=About  ESC=quit", 8);
     }
     if (rc != IMG_OK) {
         printf("dphoto: decode: %s\n", img_errstr(rc));
